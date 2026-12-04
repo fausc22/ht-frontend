@@ -1,0 +1,5 @@
+---
+description: frontend - testing - consultar para tareas de esta área
+alwaysApply: true
+---
+Vitest, React Testing Library, jest-dom, user-event, jsdom para componentes; Playwright para flujos críticos; MSW cuando haya mocks de API, Storybook para estados visuales. Probar accesibilidad, teclado, temas, responsive, errores, carga, vacío, cambio empresa, logout y ausencia de datos cruzados. E2E con backend real para permisos y operaciones críticas; mocks no demuestran seguridad. No usar snapshots como única prueba. CI lint explícito (no confiar en next build), typecheck, tests, build y contrato. No desactivar tests para pasar CI.

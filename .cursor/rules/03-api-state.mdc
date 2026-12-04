@@ -1,0 +1,5 @@
+---
+description: frontend - api-state - consultar para tareas de esta área
+alwaysApply: true
+---
+TanStack Query para estado servidor, claves con empresa y parámetros; cancelar y limpiar cache privada al cambiar identidad/empresa según corresponda. No cache compartida Next de datos privados. openapi-typescript genera tipos desde contrato versionado del backend; openapi-fetch cliente HTTP /api/v1 mismo origen, no Axios. No editar tipos generados manualmente. Manejar RFC9457, requestId, errores de campo y expiración sesión. React Hook Form + Zod, AntD controlado vía Controller cuando necesario; no duplicar estado con AntD Form. URL para filtros/paginación; Zustand solo si necesidad demostrada, no Redux. Decimal.js para presentación/cálculos auxiliares exactos, strings para DECIMAL/BIGINT, nunca Number para dinero; backend calcula valores oficiales. Day.js con fechas comerciales sin desplazamiento accidental. No optimistic update de confirmaciones financieras o stock. Polling inicial, SSE si necesario.

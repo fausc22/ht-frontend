@@ -1,0 +1,110 @@
+/*
+ * Style strategy (see docs/standards.md and docs/design-system.md):
+ * - Ant Design (CSS-in-JS) owns component styles and is emitted into the `antd` layer.
+ * - Tailwind provides theme variables and utilities only. Preflight is NOT imported,
+ *   so there is no global reset competing with Ant Design.
+ * - Layer order puts Tailwind utilities after `antd`, so a utility class on an Ant Design
+ *   component wins without `!important`.
+ * - Design tokens live in src/theme (TypeScript). Their `--erp-*` custom properties are
+ *   rendered once in <head> by the root layout. This file holds no color values: it only maps
+ *   Tailwind to those properties. The breakpoints are the one exception, because Tailwind
+ *   compiles them at build time; tests/theme-tokens.test.ts fails if they differ from
+ *   BREAKPOINTS in src/theme/tokens.ts.
+ */
+@layer theme, base, antd, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* One breakpoint scale for Tailwind and Ant Design (mirror of BREAKPOINTS). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
+}
+
+/*
+ * Semantic utilities only (bg-canvas, text-fg, border-line, ...). The default Tailwind palette
+ * is removed on purpose: a hardcoded color cannot be written by accident.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--erp-color-canvas);
+  --color-surface: var(--erp-color-surface);
+  --color-raised: var(--erp-color-raised);
+  --color-fg: var(--erp-color-text);
+  --color-fg-secondary: var(--erp-color-text-secondary);
+  --color-fg-muted: var(--erp-color-text-muted);
+  --color-line: var(--erp-color-divider);
+  --color-line-control: var(--erp-color-control-border);
+  --color-on-solid: var(--erp-color-on-solid);
+  --color-accent: var(--erp-color-accent);
+  --color-accent-hover: var(--erp-color-accent-hover);
+  --color-accent-soft: var(--erp-color-accent-soft);
+  --color-success: var(--erp-color-success);
+  --color-success-soft: var(--erp-color-success-soft);
+  --color-warning: var(--erp-color-warning);
+  --color-warning-soft: var(--erp-color-warning-soft);
+  --color-error: var(--erp-color-error);
+  --color-error-soft: var(--erp-color-error-soft);
+  --color-info: var(--erp-color-info);
+  --color-info-soft: var(--erp-color-info-soft);
+
+  --font-sans: var(--erp-font-sans);
+  --font-mono: var(--erp-font-mono);
+
+  --text-*: initial;
+  --text-caption: var(--erp-font-size-caption);
+  --text-caption--line-height: var(--erp-line-height-body);
+  --text-body: var(--erp-font-size-body);
+  --text-body--line-height: var(--erp-line-height-body);
+  --text-subsection: var(--erp-font-size-subsection);
+  --text-subsection--line-height: var(--erp-line-height-heading);
+  --text-section: var(--erp-font-size-section);
+  --text-section--line-height: var(--erp-line-height-heading);
+  --text-page: var(--erp-font-size-page);
+  --text-page--line-height: var(--erp-line-height-heading);
+
+  --radius-*: initial;
+  --radius-control: var(--erp-radius-control);
+  --radius-card: var(--erp-radius-card);
+
+  --shadow-*: initial;
+  --shadow-raised: var(--erp-shadow-raised);
+  --shadow-overlay: var(--erp-shadow-overlay);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--erp-color-canvas);
+    color: var(--erp-color-text);
+    font-family: var(--erp-font-sans);
+    font-size: var(--erp-font-size-body);
+    line-height: var(--erp-line-height-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible keyboard focus for elements Ant Design does not style (links, plain buttons). */
+  :focus-visible {
+    outline: 2px solid var(--erp-color-accent);
+    outline-offset: 2px;
+  }
+}

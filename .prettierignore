@@ -1,0 +1,13 @@
+.next
+coverage
+node_modules
+playwright-report
+test-results
+storybook-static
+.storybook/public/mockServiceWorker.js
+tmp
+package-lock.json
+next-env.d.ts
+docs/architecture
+# Byte-for-byte copy of the backend contract: its hash is recorded in the provenance file.
+contracts/openapi.json

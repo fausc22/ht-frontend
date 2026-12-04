@@ -1,0 +1,6 @@
+{
+  "source": "../backend/openapi/openapi.json",
+  "sha256": "f0ca52b1fd4bbec844cfd9a3aec01fd601e2a80f48717d51c29b18c175081270",
+  "backendCommit": null,
+  "backendContractUncommitted": true
+}

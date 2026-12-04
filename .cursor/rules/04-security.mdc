@@ -1,0 +1,5 @@
+---
+description: frontend - security - consultar para tareas de esta área
+alwaysApply: true
+---
+Cookie HttpOnly gestionada por backend, no leer/guardar tokens en localStorage. Enviar CSRF según contrato, no asumir que mismo origen elimina riesgo. UI de permisos solo experiencia de usuario; backend autoriza siempre. No exponer secretos en NEXT_PUBLIC ni datos de otras empresas en SSR, cache, logs o fixtures. Limpiar estado privado al cerrar sesión, manejar cambio de empresa y pestañas. No usar HTML no sanitizado; no exponer archivos mediante rutas públicas. Mostrar MFA y reautenticación según contrato. No activar SSO ni recuperación real sin backend aprobado.

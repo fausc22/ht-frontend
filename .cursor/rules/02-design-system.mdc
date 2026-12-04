@@ -1,0 +1,5 @@
+---
+description: frontend - design-system - consultar para tareas de esta área
+alwaysApply: true
+---
+Ant Design como base de componentes y tokens; Tailwind para layout y estilos complementarios. Integración App Router y SSR de estilos según versión validada. Light/dark desde inicio, logo/acento por empresa, es-AR, desktop-first responsive, WCAG 2.2 AA objetivo. Sidebar colapsable, header, breadcrumbs, selector empresa, usuario, favoritos y búsqueda según etapa. PageHeader, DataTable, FilterBar, StatusBadge, MoneyDisplay/Input, DateRangeFilter, ConfirmDialog, FormSection, DetailDrawer, StatCard, Empty/Error/LoadingState, FileUploader, PermissionGuard, CompanySwitcher, AuditTimeline solo al necesitarse. No envolver cada componente AntD sin valor. Tablas con paginación/filtros servidor, columnas configurables, exportación autorizada. Formularios complejos en páginas, simples en modal. Storybook con fixtures sintéticos, no datos reales. Dashboard inicial ilustrativo; no inventar KPIs financieros.

@@ -1,0 +1,101 @@
+# ==================================================
+# DEPENDENCIAS
+# ==================================================
+node_modules/
+
+# ==================================================
+# NEXT.JS Y COMPILACIÓN
+# ==================================================
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.turbo/
+
+# ==================================================
+# VARIABLES DE ENTORNO Y SECRETOS
+# ==================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+/credentials/
+/certificates/
+
+# ==================================================
+# STORYBOOK
+# ==================================================
+storybook-static/
+storybook.log
+storybook-build.log
+
+# ==================================================
+# TESTING Y COBERTURA
+# ==================================================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+blob-report/
+.vitest/
+
+# ==================================================
+# ARCHIVOS TEMPORALES Y CACHÉ
+# ==================================================
+tmp/
+temp/
+.cache/
+.vite/
+.eslintcache
+*.tmp
+*.swp
+*.swo
+
+# ==================================================
+# LOGS
+# ==================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================================================
+# SISTEMA OPERATIVO
+# ==================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ==================================================
+# IDE Y EDITORES
+# ==================================================
+.idea/
+.vscode/
+*.iml
+*.code-workspace
+
+# ==================================================
+# HUSKY - ARCHIVOS GENERADOS
+# ==================================================
+.husky/_/
+
+# ==================================================
+# CONFIGURACIONES LOCALES
+# ==================================================
+.npmrc.local
+*.local

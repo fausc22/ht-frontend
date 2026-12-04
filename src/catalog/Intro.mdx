@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Fundaciones/Introducción" />
+
+# Catálogo visual — ERP HT Semillas / Mahonega
+
+Catálogo independiente de desarrollo, documentación y pruebas de componentes (Fase 0.5.2). Consume exactamente los mismos _design tokens_, paletas, algoritmos de Ant Design 6, variables CSS `--erp-*` y tipografía Inter autoalojada que la aplicación Next.js (`src/theme/` y `src/providers/`), sin depender del backend ni de cookies reales.
+
+## Controles de la barra superior
+
+- **Tema:** `Claro`, `Oscuro` y `Sistema`. Los cambios se reflejan en todo el documento, incluidos portales (`Modal`, `Drawer`, `Select`, `Dropdown`, `Tooltip`).
+- **Sistema (`SO`):** simula `prefers-color-scheme` dentro del iframe cuando **Tema = Sistema**, sin alterar la configuración del sistema operativo real.
+- **Perfil:** `HT Semillas` y `Mahonega`. **Son perfiles visuales provisionales** (sin logos ni identidad definitiva) y **no representan la empresa activa ni autorización alguna**.
+- **Densidad:** `Normal` (controles de 36 px) y `Compacta` (controles de 32 px). La densidad compacta mantiene el texto base en 14 px.
+
+Los controles de Storybook no escriben la cookie `erp-ui` de la aplicación (`persist={false}`).
+
+## Responsive y dispositivos táctiles
+
+La barra de viewports incluye siete anchos representativos: **320**, **375**, **430**, **768**, **1280**, **1440** y **1920 px** (criterio _desktop-first_ con adaptación real a móvil).
+
+> **Importante:** reducir el viewport en Storybook no activa `@media (pointer: coarse)` ni simula una pantalla táctil real. Los objetivos táctiles de 44 px se verifican mediante la suite E2E con Playwright emulando un dispositivo táctil.
+
+## Accesibilidad
+
+El panel **Accessibility** ejecuta `axe-core` sobre WCAG 2.0/2.1/2.2 A y AA más buenas prácticas. Las fundaciones, patrones y flujos propios fallan ante cualquier violación; los componentes nativos de Ant Design muestran sus advertencias para seguimiento sin ocultarlas. Pasar `axe` no equivale por sí solo a cumplimiento integral de WCAG 2.2 AA: la navegación por teclado, los contrastes y la lectura en navegador se verifican además con pruebas dedicadas.
+
+## Convención para módulos futuros
+
+- Los tokens viven exclusivamente en `src/theme/`; no se escriben colores hexadecimales ni de la paleta por defecto de Tailwind fuera de esa carpeta.
+- No se envuelven componentes de Ant Design sin valor agregado. Los futuros componentes de negocio (`DataTable`, `MoneyInput`, `FilterBar`, etc.) ubicarán su `.stories.tsx` junto al componente correspondiente.

@@ -1,0 +1,5 @@
+---
+description: frontend - operations - consultar para tareas de esta área
+alwaysApply: true
+---
+Next.js self-host en mismo VPS mediante PM2 y Caddy; /api/v1 dirigido a Express, no Vercel Hobby. Staging bajo demanda con datos sintéticos, producción manual. Sin credenciales backend en frontend. Recharts al construir dashboards; Serwist solo al implementar PWA online-only, verificar compatibilidad con bundler. Sentry sujeto a cuota/licencia y redacción. No instalar dependencias anticipadamente ni contratar servicios. No implementar lógica comercial ni indicadores oficiales antes de relevamiento.

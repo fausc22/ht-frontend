@@ -1,0 +1,5 @@
+---
+description: frontend - architecture - consultar para tareas de esta área
+alwaysApply: true
+---
+Next.js App Router + TypeScript strict. src/app/{(auth),(erp)}, features por dominio, components/{ui,layouts,forms,tables,feedback}, lib/{api,auth,utils}, providers,hooks,stores,types,config,theme. Server Components por defecto cuando útiles; Client Components solo para interacción. Backend único dueño de reglas y persistencia; no Prisma, Server Actions de negocio ni API paralela. No crear rutas funcionales falsas; placeholders explícitos. PWA instalable online-only; sin cola offline de mutaciones ni cache privada en service worker. Manejar desconexión. Navegación por empresa explícita, no confiar solo en estado mutable global.
